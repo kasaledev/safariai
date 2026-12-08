@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SafariAI — Book Tanzanian Safaris</title>
+  <meta name="description" content="Discover and book unforgettable Tanzanian safaris. Offline-ready, SMS-confirmed." />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#c0392b" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🦁</span>
+      <span class="brand-name">SafariAI</span>
+    </div>
+    <nav class="nav">
+      <a href="#home" class="nav-link active" data-view="home">Home</a>
+      <a href="#safaris" class="nav-link" data-view="safaris">Safaris</a>
+      <a href="#book" class="nav-link" data-view="book">Book</a>
+      <a href="#about" class="nav-link" data-view="about">About</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="view active">
+      <div class="hero">
+        <h1>Discover Tanzania.<br/>Book Your Safari.</h1>
+        <p>Curated wildlife adventures across the Serengeti, Ngorongoro, Kilimanjaro & Zanzibar — confirmed by SMS, even offline.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-goto="safaris">Explore Safaris</button>
+          <button class="btn btn-outline" data-goto="book">Book Now</button>
+        </div>
+      </div>
+      <div class="features">
+        <div class="feature-card">
+          <div class="feature-icon">📡</div>
+          <h3>Offline-Ready</h3>
+          <p>Browse & queue bookings without internet. Syncs automatically.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💬</div>
+          <h3>SMS Confirmed</h3>
+          <p>Instant booking confirmations via Africa's Talking SMS.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🇹🇿</div>
+          <h3>Tanzania Focused</h3>
+          <p>Hand-picked packages across Tanzania's greatest parks.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAFARIS -->
+    <section id="safaris" class="view">
+      <h2 class="section-title">Tanzanian Safari Packages</h2>
+      <div class="filter-bar">
+        <input type="search" id="search" placeholder="Search safaris..." />
+        <select id="filter">
+          <option value="all">All Regions</option>
+          <option value="Northern">Northern Circuit</option>
+          <option value="Coastal">Coastal & Islands</option>
+          <option value="Southern">Southern Circuit</option>
+        </select>
+      </div>
+      <div id="safariList" class="safari-grid"></div>
+    </section>
+
+    <!-- BOOK -->
+    <section id="book" class="view">
+      <h2 class="section-title">Book a Safari</h2>
+      <form id="bookingForm" class="booking-form">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" name="name" required placeholder="John Doe" />
+        </div>
+        <div class="form-group">
+          <label>Phone (with country code)</label>
+          <input type="tel" name="phone" required placeholder="+255712345678" />
+        </div>
+        <div class="form-group">
+          <label>Safari Package</label>
+          <select name="safari" id="safariSelect" required></select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Start Date</label>
+            <input type="date" name="startDate" required />
+          </div>
+          <div class="form-group">
+            <label>Participants</label>
+            <input type="number" name="participants" min="1" value="1" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Notes (optional)</label>
+          <textarea name="notes" rows="3" placeholder="Special requests..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Confirm Booking</button>
+      </form>
+      <div id="bookingStatus" class="status"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="view">
+      <h2 class="section-title">About SafariAI</h2>
+      <div class="about-card">
+        <h3>Our Service</h3>
+        <p>SafariAI connects travelers with hand-curated Tanzanian safari experiences — from the endless plains of the Serengeti to the peaks of Kilimanjaro and the turquoise shores of Zanzibar.</p>
+        <h3>Our Goal</h3>
+        <p>Make booking a Tanzanian safari simple, reliable and accessible — even on slow or no internet — by confirming every booking instantly via SMS.</p>
+        <h3>Why Offline?</h3>
+        <p>Many travelers and local operators face unreliable connectivity. SafariAI works offline: browse cached safaris, queue bookings, and they sync + SMS-confirm when connection returns.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© SafariAI — Tanzania Tourism Booking. SMS powered by Africa's Talking.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
